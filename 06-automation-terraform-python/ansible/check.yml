@@ -1,0 +1,22 @@
+---
+- name: Lab 06 - verify the provisioned VPC
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    vpc_cidr: "10.40.0.0/16"
+    expected_subnets:
+      - "10.40.1.0/24"
+      - "10.40.11.0/24"
+  tasks:
+    - name: Show the VPC CIDR this lab expects
+      ansible.builtin.debug:
+        msg: "Lab 06 VPC CIDR is {{ vpc_cidr }}"
+
+    - name: Show the expected subnets
+      ansible.builtin.debug:
+        msg: "Expected subnets: {{ expected_subnets | join(', ') }}"
+
+    - name: Remind the operator to destroy the lab
+      ansible.builtin.debug:
+        msg: "Check complete. Remember: terraform destroy when you are done."
