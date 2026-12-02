@@ -30,6 +30,7 @@ re-creation of that concept.
 | Area | Skills |
 |---|---|
 | AWS networking | VPC, subnets, route tables, Internet Gateway, NAT Gateway, VPC Peering, Transit Gateway, Direct Connect, Site-to-Site VPN, Route 53, VPC Endpoints, VPC Flow Logs, Network Firewall, Elastic Load Balancing |
+| Kubernetes / EKS | EKS clusters, managed node groups, VPC CNI, pod networking, Ingress / ALB, Network Policies, CoreDNS, IRSA, Container Insights |
 | Routing | BGP, OSPF, static routing, route propagation, CIDR / subnetting |
 | Security & monitoring | Security Groups, NACLs, network segmentation, CloudWatch, CloudWatch alarms, VPC Flow Logs |
 | Automation / IaC | Terraform, Python, Ansible, Git, Infrastructure as Code |
@@ -48,6 +49,7 @@ Work through the labs in order. Each lab is self-contained and ends with
 | 04 | [04-network-security-monitoring](04-network-security-monitoring/) | Network Firewall, SGs, Flow Logs, CloudWatch alarms | Stateful firewall, Flow Logs to CloudWatch, rejected-traffic alarm |
 | 05 | [05-load-balancing-dns](05-load-balancing-dns/) | ELB / ALB, Route 53, health checks, HA | ALB across 2 AZs, Route 53 record, health-check-driven failover |
 | 06 | [06-automation-terraform-python](06-automation-terraform-python/) | Terraform + Python / Ansible automation | Scripted VPC provisioning, config checks, repeatable deploys |
+| 07 | [07-kubernetes-eks-networking](07-kubernetes-eks-networking/) | EKS, VPC CNI, Ingress / ALB, Network Policies, IRSA, CoreDNS | EKS cluster in a VPC, ALB Ingress, pod networking and segmentation |
 
 ## How to use this repo
 
@@ -87,6 +89,9 @@ VPCs — it sets the CIDR and tagging conventions the later labs reuse.
 - **Use t3.micro (Free Tier) for any EC2 in a lab**, `us-east-1`, and
   `terraform destroy` straight after each lab. Estimated cost per lab if
   destroyed promptly: **$0–$5** with NAT off; $5–20 if NAT was on briefly.
+  **Lab 07 is the exception: EKS costs ~$0.10/hour for the control plane,
+  so a 2–3 hour session is ~$3–$5 total — destroy it the same day, never
+  leave it running overnight.**
 - **Never leave a lab running overnight.** The labs are designed to be
   deployed, observed, screenshotted, and destroyed in one session.
 - **Never commit AWS keys, `.tfvars`, `.tfstate`, or `.env` files.**
@@ -106,7 +111,10 @@ aws-cloud-journey/
 ├── 03-direct-connect-vpn/            # Site-to-Site VPN, BGP, Route 53
 ├── 04-network-security-monitoring/    # Firewall, Flow Logs, CloudWatch
 ├── 05-load-balancing-dns/            # ALB, Route 53, health checks
-└── 06-automation-terraform-python/    # Terraform + Python/Ansible
+├── 06-automation-terraform-python/    # Terraform + Python/Ansible
+└── 07-kubernetes-eks-networking/      # EKS, VPC CNI, ALB Ingress, Network Policies
+    ├── manifests/                     # Deployment, Service, Ingress, NetworkPolicy
+    └── scripts/                       # check-eks-networking.sh
 ```
 
 ## Skills demonstrated
@@ -114,8 +122,9 @@ aws-cloud-journey/
 By the end of this journey you can see, in code rather than in claims:
 designing a multi-tier VPC, segmenting networks with a Transit Gateway,
 connecting hybrid networks over VPN/BGP, securing a VPC with firewall +
-Flow Logs, making a service highly available behind an ALB, and automating
-all of it with Terraform and Python.
+Flow Logs, making a service highly available behind an ALB, automating
+all of it with Terraform and Python, and running a workload on EKS with
+VPC CNI pod networking, ALB Ingress, and Network Policies.
 
 ## Contact
 
