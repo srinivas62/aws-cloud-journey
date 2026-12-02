@@ -1,0 +1,35 @@
+# Network Policies for the web pods.
+# Default-deny: no traffic reaches the web pods unless a rule below allows it.
+# The AWS VPC CNI enforces Network Policies natively — no Calico install
+# is needed for this lab. The same YAML works with Calico.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-deny-all
+spec:
+  podSelector:
+    matchLabels:
+      app: web
+  policyTypes:
+    - Ingress
+    - Egress
+  # Ingress: allow only from the Ingress / ALB path (pods in this
+  # namespace labelled app: web are reached via the Service; the ALB
+  # target-type ip sends traffic directly to pod IPs, so allow pod
+  # traffic on port 80 from the cluster) and nothing else.
+  ingress:
+    - ports:
+        - port: 80
+          protocol: TCP
+  # Egress: allow DNS (CoreDNS) only. Block everything else, including
+  # the internet — the web pods do not need to call out.
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
