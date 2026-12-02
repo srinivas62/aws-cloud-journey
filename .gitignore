@@ -1,0 +1,27 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# AWS / secrets — never commit these
+.env
+*.pem
+*.key
+credentials
+.aws/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
